@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="tg">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Maga Donat TJ</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">M</div><div><b>Maga Donat TJ</b><small>Mini App</small></div></div><div class="dots">⋮</div></header>
+<main>
+<section id="home" class="page active">
+<div class="hero"><div class="hero-title">MAGA<br>DONAT TJ</div><p>Донат ва алмос барои бозиҳои мобилӣ</p></div>
+<div class="balance"><div><span>💰 Баланс</span><strong id="balance">0.00 см</strong></div><button onclick="show('topup')">＋ Пур кардани баланс</button></div>
+<div class="grid"><button onclick="show('games')">🎮<span>Бозиҳо</span></button><button onclick="show('orders')">📦<span>Фармоишҳои ман</span></button><button onclick="show('profile')">👤<span>Профил</span></button><button>⚙️<span>Дастгирӣ</span></button></div>
+<h2>Бозиҳои дастрас</h2><div class="games"><button onclick="show('freefire')">🔥<b>FREE FIRE</b><small>Free Fire</small></button><button onclick="show('freefire')">🎯<b>PUBG MOBILE</b><small>PUBG Mobile</small></button></div>
+</section>
+<section id="topup" class="page"><h1>Пур кардани баланс</h1><p class="muted">Маблағро интихоб кунед</p><div class="amounts">${[10,20,50,100,200,500].map(x=>`<button onclick="selectAmount(${x},this)">${x} см</button>`).join('')}</div><input id="custom" type="number" placeholder="Маблағи дигар (сомонӣ)"><div class="card">💳 <b>Усули пардохт</b><label><input type="radio" checked name="pay"> Alif Mobi</label><label><input type="radio" name="pay"> Корти бонкӣ</label></div><button class="primary" onclick="topup()">Пардохт кардан</button></section>
+<section id="games" class="page"><h1>Бозиҳо</h1><div class="game-card" onclick="show('freefire')">🔥 <b>Free Fire</b><span>💎 Алмос</span></div><div class="game-card">🎯 <b>PUBG Mobile</b><span>UC</span></div></section>
+<section id="freefire" class="page"><h1>Free Fire</h1><p class="muted">Пакети алмосро интихоб кунед</p><div id="packages" class="packages"></div><div class="card"><label>ID-и Free Fire</label><input id="playerId" placeholder="ID-и худро ворид кунед"></div><button class="primary" onclick="buy()">🛒 Харидан</button></section>
+<section id="orders" class="page"><h1>Фармоишҳои ман</h1><div id="orderList" class="empty">Ҳоло фармоиш нест.</div></section>
+<section id="profile" class="page"><h1>Профил</h1><div class="profile">👤 <b>Истифодабаранда</b><span>Баланс: <span id="profileBalance">0.00</span> см</span></div></section>
+</main>
+<nav><button onclick="show('home')">⌂<span>Асосӣ</span></button><button onclick="show('games')">🎮<span>Бозиҳо</span></button><button onclick="show('orders')">▤<span>Фармоишҳо</span></button><button onclick="show('profile')">♙<span>Профил</span></button></nav>
+</div><script src="app.js"></script></body></html>
